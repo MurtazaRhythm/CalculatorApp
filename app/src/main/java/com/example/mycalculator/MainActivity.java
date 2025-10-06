@@ -20,6 +20,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     // Display
     TextView text_display;
 
+    boolean num_on_display = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -75,6 +77,11 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
     @Override
     public void onClick(View v) {
+        if(num_on_display){
+            clear_display();
+            num_on_display = false;
+        }
+
         switch (v.getId()) {
             // Numbers
             case R.id.btn0: addNumber("0"); break;
@@ -101,10 +108,12 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
                 } catch (Exception e) {
                     text_display.setText("Error");
                 }
+                num_on_display = true;
                 break;
 
             case R.id.btn_clear:
                 clear_display();
+                num_on_display = false;
                 break;
         }
     }
